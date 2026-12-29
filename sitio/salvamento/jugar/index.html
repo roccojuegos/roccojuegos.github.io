@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Salvamento</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#061720">
+<link rel="icon" href="../../torre.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../rocco.css">
+<link rel="stylesheet" href="jugar.css">
+</head>
+<body>
+<canvas id="juego" tabindex="0">Salvamento</canvas>
+<main id="espera">
+  <a class="marca" href="../"><img src="../../torre.svg" alt="">Volver a la ficha</a>
+  <div class="pie">
+    <h1 class="letrero">Salvamento</h1>
+    <div id="carga">
+      <p id="estado" role="status">Cargando</p>
+      <progress id="avance" max="100" aria-labelledby="estado"></progress>
+    </div>
+    <dl class="controles">
+      <dt>Mouse</dt><dd>Apuntar el haz</dd>
+      <dt>Clic izquierdo</dt><dd>Mantener para concentrarlo</dd>
+      <dt>Clic derecho</dt><dd>Abrir y cerrar la persiana</dd>
+      <dt>F</dt><dd>Bajar, abrir cajones, usar el banco</dd>
+    </dl>
+    <div id="problema" hidden>
+      <p></p>
+      <button class="boton jugar" type="button" hidden></button>
+    </div>
+  </div>
+</main>
+<noscript><p class="sin-js">El juego necesita JavaScript. Activalo y volvé a cargar la página.</p></noscript>
+<script src="motor/salvamento.js"></script>
+<script type="module" src="jugar.js"></script>
+</body>
+</html>

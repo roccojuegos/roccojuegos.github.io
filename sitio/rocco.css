@@ -1,0 +1,82 @@
+@font-face{font-family:Gabarito;src:url(letra/gabarito.woff2) format("woff2");font-weight:400 900;font-display:swap}
+@font-face{font-family:Fell;src:url(letra/fell.woff2) format("woff2");font-display:swap}
+
+:root{
+  --mar:#061720; --agua:#0d2a35; --espuma:#e2e0d2; --bruma:#9fb4b5; --haz:#f4b65c;
+  --borde:clamp(20px,4.5vw,72px);
+  color-scheme:dark;
+}
+*{box-sizing:border-box;margin:0}
+html{background:var(--mar);color:var(--espuma);font:400 1.0625rem/1.55 Gabarito,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+body{min-height:100vh;display:flex;flex-direction:column}
+main{flex:1}
+a{color:inherit}
+img,video{display:block;max-width:100%;height:auto}
+h2{font-size:1.75rem;line-height:1.15;font-weight:700}
+:focus-visible{outline:3px solid var(--haz);outline-offset:4px;border-radius:4px}
+
+.marca{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:1.625rem;letter-spacing:-.02em;text-decoration:none;min-height:44px}
+.marca img{width:28px;height:28px}
+.barra{padding:16px var(--borde);display:flex;align-items:center;justify-content:space-between;gap:24px}
+
+.boton{border:0;font-family:inherit;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 30px;border-radius:10px;font-weight:700;font-size:1.125rem;text-decoration:none;white-space:nowrap}
+.jugar{background:var(--haz);color:#1b1206}
+.jugar:hover{background:#ffc877}
+.otro{border:2px solid rgb(226 224 210/.45);background:rgb(6 23 32/.45)}
+.otro:hover{border-color:var(--espuma)}
+
+/* Portada: el juego, a sangre */
+.portada{position:relative;min-height:min(91vh,64vw);display:flex;flex-direction:column;overflow:hidden;isolation:isolate}
+.portada .escena{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 50%;z-index:-2}
+.portada::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,var(--mar) 0,transparent 16%),radial-gradient(75% 75% at 0 100%,rgb(6 23 32/.92) 0,rgb(6 23 32/.6) 50%,transparent 100%)}
+.portada .texto{margin-top:auto;padding:120px var(--borde) 52px;display:grid;gap:18px;justify-items:start}
+.letrero{font:400 clamp(3.5rem,8.4vw,8.5rem)/.95 Fell,Georgia,serif;letter-spacing:-.01em;text-shadow:0 2px 30px rgb(0 0 0/.55)}
+.portada p{max-width:34em;font-size:1.25rem;line-height:1.4;text-wrap:pretty}
+.acciones{display:flex;flex-wrap:wrap;gap:12px}
+.datos{color:var(--bruma);font-size:1rem!important}
+
+/* Menú */
+.menu{padding:36px var(--borde) 72px;display:grid;gap:22px}
+.juegos{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:28px}
+.juego{display:grid;gap:14px;text-decoration:none;align-content:start}
+.juego .tapa{aspect-ratio:16/9;width:100%;object-fit:cover;border-radius:12px;outline:2px solid transparent;outline-offset:3px;transition:outline-color .15s}
+.juego:hover .tapa{outline-color:var(--haz)}
+.juego b{display:block;font-size:1.375rem;font-weight:700;line-height:1.2}
+.juego span{color:var(--bruma)}
+
+/* Ficha */
+.ficha{padding:8px var(--borde) 72px;display:grid;grid-template-columns:minmax(0,1.9fr) minmax(300px,1fr);gap:40px clamp(28px,4vw,64px);align-items:start}
+.ficha .escena{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px}
+.ficha h1{font:400 clamp(3rem,5vw,4.5rem)/1 Fell,Georgia,serif}
+.lado{display:grid;gap:22px}
+.lado .boton{width:100%}
+dl{display:grid;grid-template-columns:auto 1fr}
+dt,dd{padding:11px 0;border-bottom:1px solid rgb(159 180 181/.25)}
+dt{color:var(--bruma);padding-right:24px}
+dd{text-align:right}
+.cuento{display:grid;gap:16px;max-width:62ch}
+.controles{grid-template-columns:minmax(140px,auto) 1fr}
+.controles dd{text-align:left}
+.controles dt{color:var(--haz);font-weight:600}
+.bloque{display:grid;gap:18px}
+.tira{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.tira h2{grid-column:1/-1}
+.tira a{border-radius:8px;overflow:hidden}
+.tira img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.tira a:hover img{filter:brightness(1.2)}
+.creditos{grid-column:1/-1;color:var(--bruma);max-width:75ch}
+
+.solo-tactil{display:none}
+@media (hover:none) and (pointer:coarse){.solo-tactil{display:block}}
+
+@media (max-width:860px){
+  .portada{min-height:0}
+  .portada .escena{position:static;height:auto;aspect-ratio:4/3;margin-top:-76px;order:1}
+  .portada .barra{z-index:1}
+  .portada::after{display:none}
+  .portada .texto{order:2;padding:22px var(--borde) 12px;margin:0}
+  .ficha{grid-template-columns:minmax(0,1fr)}
+  .tira{gap:10px}
+  .acciones .boton{flex:1 1 150px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}

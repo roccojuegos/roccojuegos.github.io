@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rocco: juegos para el navegador</title>
+<meta name="description" content="Salvamento, un juego de faro y criatura en cinco noches, y Offline Games, veintiún juegos cortos. Se juegan acá, sin instalar nada.">
+<meta name="theme-color" content="#061720">
+<link rel="icon" href="torre.svg" type="image/svg+xml">
+<link rel="preload" href="letra/fell.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="rocco.css">
+</head>
+<body>
+<main>
+<section class="portada">
+  <video class="escena" poster="salvamento/arte/portada.jpg" muted loop playsinline preload="metadata" aria-label="Un faro alumbra un velero de noche mientras algo verde y luminoso nada por debajo">
+    <source src="salvamento/arte/portada.webm" type="video/webm; codecs=av01.0.08M.08">
+    <source src="salvamento/arte/portada.mp4" type="video/mp4">
+  </video>
+  <header class="barra"><a class="marca" href="./"><img src="torre.svg" alt="">Rocco</a></header>
+  <div class="texto">
+    <h1 class="letrero">Salvamento</h1>
+    <p>Sos el farero de la Isla de los Estados en 1902. Tu luz salva a los barcos de las piedras, y también atrae a lo que nada abajo.</p>
+    <div class="acciones">
+      <a class="boton jugar" href="salvamento/jugar/" data-guardia="/userfs/godot/app_userdata/Salvamento/guardia.cfg">Jugar</a>
+      <a class="boton otro" href="salvamento/">Ver la ficha</a>
+    </div>
+    <p class="datos solo-tactil">Necesita una computadora, con mouse y teclado.</p>
+  </div>
+</section>
+
+<section class="menu">
+  <h2>Elegí un juego</h2>
+  <ul class="juegos">
+    <li><a class="juego" href="salvamento/">
+      <img class="tapa" src="salvamento/capturas/asoma.webp" width="1920" height="1080" alt="La criatura asoma junto al muelle, con el haz del faro encima" loading="lazy">
+      <div><b>Salvamento</b><span>Cinco noches a cargo de un faro. Con mouse y teclado.</span></div>
+    </a></li>
+    <li><a class="juego" href="https://roccoanzisi.github.io/offline-games/">
+      <img class="tapa" src="offline-games/tapa.webp" width="1200" height="675" alt="Ocho de los juegos: Coronas, Binario, Sudoku y otros" loading="lazy">
+      <div><b>Offline Games</b><span>Veintiún juegos cortos. También en el teléfono y sin conexión.</span></div>
+    </a></li>
+  </ul>
+</section>
+</main>
+<script type="module" src="rocco.js"></script>
+</body>
+</html>
