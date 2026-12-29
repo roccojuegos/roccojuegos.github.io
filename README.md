@@ -10,4 +10,4 @@ Para sumar un juego: una carpeta en `sitio/` con su ficha y su `jugar/`, y una l
 
 El botón dice "Seguir en la noche N" leyendo la partida que Godot guarda en IndexedDB (`rocco.js`).
 
-Se publica sola en https://roccoanzisi.github.io/roccojuegos/ con cada push a `main`.
+Se publica sola en https://roccojuegos.github.io/ con cada push a `main`.
